@@ -2,27 +2,37 @@ cmake_minimum_required(VERSION 3.15)
 
 project(cmor C)
 
-add_compile_options(-save-temps) # show expansion of preprocessor and assembly
+# cmake . [-DCMOR_BUILD_SHARED=OFF|ON]
+option(CMOR_BUILD_SHARED "Build shared library" ON)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-set (SRC_DIR "${PROJECT_SOURCE_DIR}/src")
-set (INCLUDE_DIR "${PROJECT_SOURCE_DIR}/include")
+set(SRC_DIR "${PROJECT_SOURCE_DIR}/src")
+set(INCLUDE_DIR "${PROJECT_SOURCE_DIR}/include")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "" FORCE)
 
 # collect all the library implementation files
 file(GLOB SOURCES "${SRC_DIR}/*.c")
 
-# generate an object library to avoid recompiling both shared and static libraries
+# If the shared library is built, PIC is needed for the objects
+if(CMOR_BUILD_SHARED)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif()
+
+# build an object library that can be compiled once and linked twice
 add_library(cmor_obj OBJECT ${SOURCES})
 target_include_directories(cmor_obj PUBLIC ${INCLUDE_DIR})
+# shows expanded files after preprocessing and save assembly files
+target_compile_options(cmor_obj PRIVATE -save-temps)
 
-# link together the shared library
-add_library(cmor_shared SHARED)
-target_link_libraries(cmor_shared PUBLIC cmor_obj)
+# link object library into static library
+add_library(cmor_static STATIC $<TARGET_OBJECTS:cmor_obj>)
+target_include_directories(cmor_static PUBLIC ${INCLUDE_DIR})
 
-# link together the static library
-add_library(cmor_static STATIC)
-target_link_libraries(cmor_static PUBLIC cmor_obj)
+# only link shared library, which requires PIC, when the option is ON
+if(CMOR_BUILD_SHARED)
+    add_library(cmor_shared SHARED $<TARGET_OBJECTS:cmor_obj>)
+    target_include_directories(cmor_shared PUBLIC ${INCLUDE_DIR})
+endif()
