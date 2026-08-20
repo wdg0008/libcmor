@@ -1,0 +1,53 @@
+---
+# Based on NASA Rule of 10
+# Source: https://www.aikido.dev/code-quality/rules/nasa-10-coding-rules-for-safety-critical-code
+# Original Article: https://ieeexplore.ieee.org/document/1642624
+# Documentation: https://clang.llvm.org/extra/clang-tidy/checks/list.html
+# clang-analyzer-security and subsequent checks are in addition to Rule of 10
+# Add next line to suppress warnings unless requested
+# -*,
+Checks: >
+  cppcoreguidelines-avoid-goto,
+  misc-no-recursion,
+  bugprone-infinite-loop,
+  hicpp-no-malloc,
+  cppcoreguidelines-no-malloc,
+  readability-function-size,
+  bugprone-unused-return-value,
+  cert-err33-c,
+  readability-isolate-declaration,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-macro-usage
+  clang-analyzer-security.insecureAPI.strcpy,
+  bugprone-string-constructor,
+  bugprone-suspicious-string-compare,
+  bugprone-sizeof-expression,
+  cert-str30-c,
+  cppcoreguidelines-pro-bounds-pointer-arithmetic
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+
+WarningsAsErrors: >
+  cppcoreguidelines-avoid-goto,
+  misc-no-recursion,
+  bugprone-infinite-loop,
+  hicpp-no-malloc,
+  cppcoreguidelines-no-malloc,
+  bugprone-unused-return-value,
+  cert-err33-c
+
+# Enforce analysis ONLY on project headers (ignoring system/SDK headers)
+# libcmor is the default folder name when cloned; rename if not
+HeaderFilterRegex: '^.*[/\\]libcmor[/\\](.cache|build|docs)?[/\\]?[^/\\]+\.(h|hpp)$'
+
+CheckOptions:
+  # NASA Rule 4: Functions must fit on one printed page (max ~60 lines of code)
+  - key:             readability-function-size.LineThreshold
+    value:           '60'
+  # Limits complexity to ensure flat, readable code
+  - key:             readability-function-size.StatementThreshold
+    value:           '80'
+  - key:             readability-function-size.BranchThreshold
+    value:           '20'
+  - key:             readability-function-size.ParameterThreshold
+    value:           '6'
+...

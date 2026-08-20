@@ -37,29 +37,6 @@ TYPE_ITERATOR(GM_AVG_DEFINE) // Define average functions
 
 #undef GM_AVG_DEFINE
 
-#define MEMSWAP(a, b, size) memswap(&(a), &(b), size)
-
-#define MEMSWAP_ARR(a, b, T) memswap(a, b, sizeof(T))
-
-/*!
- * \brief Swaps two memory regions of given size.
- * 
- * \param a Pointer to the first memory region.
- * \param b Pointer to the second memory region.
- * \param size The number of bytes to swap.
- * \warning The memory regions must be the same size and non-overlapping.
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
- */
-void memswap(void* a, void* b, size_t size) {
-    uint8_t temp[size];
-    memcpy(temp, a, size);
-    memcpy(a, b, size);
-    memcpy(b, temp, size);
-}
-
 /*!
  * \brief Macro for generic swap function definitions.
  * \remarks Swaps two variables using a temporary variable.

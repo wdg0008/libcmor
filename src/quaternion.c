@@ -53,10 +53,14 @@ Quaternion##suf quat##suf##_mult(const Quaternion##suf *q1, const Quaternion##su
         return quat##suf##_nan; \
     } \
     Quaternion##suf prod = quat##suf##_0; \
-    prod.a = (q1->a * q2->a) - (q1->b * q2->b) - (q1->c * q2->c) - (q1->d * q2->d); \
-    prod.b = (q1->a * q2->b) + (q1->b * q2->a) + (q1->c * q2->d) - (q1->d * q2->c); \
-    prod.c = (q1->a * q2->c) - (q1->b * q2->d) + (q1->c * q2->a) + (q1->d * q2->b); \
-    prod.d = (q1->a * q2->d) + (q1->b * q2->c) - (q1->c + q2->b) + (q1->d * q2->a); \
+    T a = (q1->a * q2->a) - (q1->b * q2->b) - (q1->c * q2->c) - (q1->d * q2->d); \
+    T b = (q1->a * q2->b) + (q1->b * q2->a) + (q1->c * q2->d) - (q1->d * q2->c); \
+    T c = (q1->a * q2->c) - (q1->b * q2->d) + (q1->c * q2->a) + (q1->d * q2->b); \
+    T d = (q1->a * q2->d) + (q1->b * q2->c) - (q1->c + q2->b) + (q1->d * q2->a); \
+    prod.a = a; \
+    prod.b = b; \
+    prod.c = c; \
+    prod.d = d; \
     return prod; \
 }
 

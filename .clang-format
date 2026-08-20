@@ -1,0 +1,72 @@
+---
+# Core Preferences
+BasedOnStyle: LLVM
+IndentWidth: 4
+UseTab: Never
+ColumnLimit: 100
+
+AllowShortBlocksOnASingleLine: true
+
+AllowShortEnumsOnASingleLine: false
+
+AllowShortFunctionsOnASingleLine: InlineOnly
+
+AllowShortLoopsOnASingleLine: true
+
+AllowShortIfStatementsOnASingleLine: WithoutElse
+
+BreakStringLiterals: false
+
+KeepEmptyLines:
+    AtEndOfFile: true
+    AtStartOfBlock: false
+    AtStartOfFile: false
+
+# Pointer Style
+PointerAlignment: Left
+---
+Language: Cpp
+Standard: c++17
+
+AlignConsecutiveAssignments:
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: false
+    # Only valid in v23+
+    # EnumAssignments: true;
+
+AlignConsecutiveMacros:
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: false
+
+AlignConsecutiveBitFields:
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: false
+
+AlignEscapedNewlines: LeftWithLastLine
+
+AllowShortLambdasOnASingleLine: All
+
+BitFieldColonSpacing: Both
+
+# Only valid in v23+
+# NumericLiteralCase:
+#     ExponentLetter: Lower
+#     HexDigit: Upper
+#     Prefix: Lower
+#     Suffix: Upper
+
+ReferenceAlignment: Left
+---
+Language: CSharp
+BreakBeforeBraces: Allman
+ColumnLimit: 120
+---
+Language: Proto
+DisableFormat: true
+---
+Language: Verilog
+VerilogBreakBetweenInstancePorts: true
+---
