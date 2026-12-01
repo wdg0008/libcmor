@@ -17,6 +17,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "compat.h"
 #include "metamacros.h"
 
 #ifdef __cplusplus
@@ -149,9 +150,9 @@ extern "C" {
 )(A, left, leftend, right, rightend, temp)
 
 #define CONVOLVE_DECLARE(T) \
-void convolve_##T(const T x[], size_t x_len, \
-                  const T h[], size_t h_len, \
-                  T y[], size_t y_len);
+void convolve_##T(const T* RESTRICT x, size_t x_len, \
+                  const T* RESTRICT h, size_t h_len, \
+                  T* RESTRICT y, size_t y_len);
 
     TYPE_ITERATOR(CONVOLVE_DECLARE) // Declare convolution functions
 

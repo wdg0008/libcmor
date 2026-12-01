@@ -183,8 +183,35 @@ extern "C" {
     // See Documentation: https://learn.microsoft.com/en-us/cpp/cpp/inline-functions-cpp
     #define DEPRECATED __declspec(deprecated)
 #else
-    #warning "Compiler does not support forced inlining."
+    #warning "Compiler does not support marking deprecated code."
     #define DEPRECATED
+#endif
+
+/*!
+* \def RESTRICT
+* \brief Expands into C99 keyword or compiler-specific equivalent
+*/
+
+#ifdef __cplusplus
+    #if COMPILER_STYLE_GCC
+        #define RESTRICT __restrict__
+    #elif COMPILER_STYLE_MSVC
+        #define RESTRICT __restrict
+    #endif
+#else
+    #define RESTRICT restrict /* standard keyword */
+#endif
+
+/*!
+* \def NOALIAS
+* \brief Return type modifier indicating the pointer is not aliased in any sense
+* \remark The GCC attribute is a much stronger contract than in MSVC, be wary
+*/
+
+#ifdef COMPILER_STYLE_GCC
+    #define NOALIAS __attribute__((malloc))
+#elif defined COMPILER_STYLE_MSVC
+    #define NOALIAS __declspec(restrict)
 #endif
 
 /*! @} */ // end of COMPILER_SUPPORT
@@ -198,31 +225,29 @@ extern "C" {
  */
 
 /*!
- * \def RESTRICT_FUN
- * \brief Mark the pointer returned from a function as restricted, meaning it does not alias any other pointer
- * \note Apply this to the function declaration, not its parameters
- * \date 2026-08-10
- */
+* \def PROTOSTR(x)
+* \brief Stringitizes a value
+*/
+#define PROTOSTR(x) #x
 
- /*!
- * \def RESTRICT_VAR
- * \brief Mark a pointer variable as restricted, meaning it does not alias any other pointer
- * \note Apply this to the function parameters, not its declaration
- * \date 2026-08-10
- */
+/*!
+* \def STR(x)
+* \brief Expands a macro before stringitizing it
+*/
+#define STR(x) PROTOSTR(x)
 
-#ifdef __cplusplus
-    #if COMPILER_STYLE_GCC
-        #define RESTRICT_FUN __restrict__
-        #define RESTRICT_VAR __restrict__
-    #elif COMPILER_STYLE_MSVC // just had to be different...
-        #define RESTRICT_FUN __declspec(restrict)
-        #define RESTRICT_VAR __restrict
-    #endif
-#else
-    #define RESTRICT_FUN restrict /* standard keyword */
-    #define RESTRICT_VAR restrict /* standard keyword */
-#endif
+/*!
+ * \def PROTOCAT(a, b)
+ * \brief Concatenates two tokens without expanding arguments
+ */
+#define PROTOCAT(a, b) a ## b
+
+/*!
+ * \def CAT(a, b)
+ * \brief Expands arguments before concatenating them
+ */
+#define CAT(a, b) PROTOCAT(a, b)
+
 
 /*!
  * \def STDH
@@ -242,27 +267,13 @@ extern "C" {
 
 /*!
  * \def EXC
- * \brief Marks a function as having C linkage for C++ compilers
- */
-
-/*!
- * \def EXC_PUSH
- * \brief Marks the beginning of a block of C linkage functions for C++ compilers
- */
-
-/*!
- * \def EXC_POP
- * \brief Marks the end of a block of C linkage functions for C++ compilers
+ * \brief Marks a section of code as having C linkage for C++ compilers
  */
 
 #ifdef __cplusplus
-    #define EXC      extern "C"
-    #define EXC_PUSH extern "C" {
-    #define EXC_POP  }
+    #define EXC extern "C"
 #else
     #define EXC
-    #define EXC_PUSH
-    #define EXC_POP
 #endif
 
 /*! @} */ // end of CXX_SUPPORT

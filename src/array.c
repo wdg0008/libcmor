@@ -11,6 +11,7 @@
 
 #include "array.h"
 #include "metamacros.h"
+#include "compat.h"
 #include <stdbool.h>
 #include <string.h>
 
@@ -186,9 +187,9 @@ TYPE_ITERATOR(QUICK_SORT_DEFINE) // Define quicksort functions
 #undef MERGE_DEFINE
 
 #define CONVOLVE_DEFINE(T) \
-void convolve_##T(const T x[], size_t x_len, \
-                  const T h[], size_t h_len, \
-                  T y[], size_t y_len) { \
+void convolve_##T(const T* RESTRICT x, size_t x_len, \
+                  const T* RESTRICT h, size_t h_len, \
+                  T* RESTRICT y, size_t y_len) { \
     if (!x || !h || !y) return; \
     if (x_len == 0 || h_len == 0 || y_len == 0) return; \
     if (y_len < x_len + h_len - 1) return; \
