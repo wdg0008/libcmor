@@ -16,6 +16,28 @@
 #include <string.h>
 
 /*!
+ * \brief Macro for generic swap function definitions.
+ * \remarks Swaps two variables using a temporary variable.
+ * Call it using reference operators, as in swap(&a, &b);
+ *
+ * \warning Make sure the pointers are valid and of the same type!
+ * 
+ * \version 0.1
+ * \author William (116991920+wdg0008@users.noreply.github.com)
+ * \date 2025-09-04
+ * \copyright Copyright (c) 2025
+ */
+#define GM_SWAP_DEFINE(T) void swap_##T(T* a, T* b) { \
+    T temp = *a; \
+    *a = *b; \
+    *b = temp; \
+}
+
+TYPE_ITERATOR(GM_SWAP_DEFINE) // Define swap functions
+
+#undef GM_SWAP_DEFINE
+
+/*!
  * \brief Defines functions to calculate array averages for various data types.
  * 
  * \version 0.1
@@ -39,26 +61,46 @@ TYPE_ITERATOR(GM_AVG_DEFINE) // Define average functions
 #undef GM_AVG_DEFINE
 
 /*!
- * \brief Macro for generic swap function definitions.
- * \remarks Swaps two variables using a temporary variable.
- * Call it using reference operators, as in swap(&a, &b);
- *
- * \warning Make sure the pointers are valid and of the same type!
+ * \brief Computes the max of an array and optionally returns its index
  * 
  * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-02
+ * \copyright Copyright (c) 2026
  */
-#define GM_SWAP_DEFINE(T) void swap_##T(T* a, T* b) { \
-    T temp = *a; \
-    *a = *b; \
-    *b = temp; \
+#define GM_MAX_DEFINE(T) T Array_Max_##T(const T arr[], size_t length, size_t* max_idx) {\
+    size_t maxpos = 0;\
+    for (size_t i = 0; i < length; i++) {\
+        if (arr[i] > arr[maxpos]) {\
+            maxpos = i;\
+        }\
+    }\
+    if (max_idx != NULL) {\
+        *max_idx = maxpos;\
+    }\
+    return arr[maxpos];\
 }
 
-TYPE_ITERATOR(GM_SWAP_DEFINE) // Define swap functions
+TYPE_ITERATOR(GM_MAX_DEFINE)
 
-#undef GM_SWAP_DEFINE
+#undef GM_MAX_DEFINE
+
+#define GM_MIN_DEFINE(T) T Array_Min_##T(const T arr[], size_t length, size_t* min_idx) {\
+    size_t minpos = 0;\
+    for (size_t i = 0; i < length; i++) {\
+        if (arr[i] > arr[minpos]) {\
+            minpos = i;\
+        }\
+    }\
+    if (min_idx != NULL) {\
+        *min_idx = minpos;\
+    }\
+    return arr[minpos];\
+}
+
+TYPE_ITERATOR(GM_MIN_DEFINE)
+
+#undef GM_MIN_DEFINE
 
 /*!
  * \brief Macro for generic QuickSort function definitions.

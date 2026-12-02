@@ -27,32 +27,6 @@ extern "C" {
 /*! \brief Swaps two variables in place using XOR bitwise operation. */
 #define SWAP_INPLACE(a,b) (((a) ^ (b)) && ((b) ^= (a) ^= (b), (a) ^= (b)))
 
-/*!
- * \brief Shorthand for declaring average functions for different types.
- * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-08-31
- * \copyright Copyright (c) 2025
- */
-#define GM_AVG_DECLARE(T) double Array_Avg_##T(const T* arr, size_t length);
-
-    TYPE_ITERATOR(GM_AVG_DECLARE) // Declare average functions
-
-#undef GM_AVG_DECLARE
-
-/*!
- * \brief Generic macro to compute the average of an array.
- * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-08-31
- * \copyright Copyright (c) 2025
- */
-#define Array_Avg(arr, length) (_Generic((arr), \
-    TYPE_PTR_TABLE(Array_Avg) \
-)(arr, length))
-
 #define GM_SWAP_DECLARE(T) void swap_##T(T* a, T* b);
 
     TYPE_ITERATOR(GM_SWAP_DECLARE) // Declare swap functions
@@ -71,6 +45,44 @@ extern "C" {
 #define swap(a, b) _Generic((a), \
     TYPE_PTR_TABLE(swap) \
 )(a, b)
+
+/*!
+ * \brief Shorthand for declaring average functions for different types.
+ * 
+ * \version 0.1
+ * \author William (116991920+wdg0008@users.noreply.github.com)
+ * \date 2025-08-31
+ * \copyright Copyright (c) 2025
+ */
+#define GM_AVG_DECLARE(T) double Array_Avg_##T(const T* arr, size_t length);
+
+    TYPE_ITERATOR(GM_AVG_DECLARE) // Declare average functions
+
+#undef GM_AVG_DECLARE
+
+#define GM_MAX_DECLARE(T) T Array_Max_##T(const T arr[], size_t length, size_t* max_idx);
+
+    TYPE_ITERATOR(GM_MAX_DECLARE)
+
+#undef GM_MAX_DECLARE
+
+#define GM_MIN_DECLARE(T) T Array_Min_##T(const T arr[], size_t length, size_t* min_idx);
+
+    TYPE_ITERATOR(GM_MIN_DECLARE)
+
+#undef GM_MIN_DECLARE
+
+/*!
+ * \brief Generic macro to compute the average of an array.
+ * 
+ * \version 0.1
+ * \author William (116991920+wdg0008@users.noreply.github.com)
+ * \date 2025-08-31
+ * \copyright Copyright (c) 2025
+ */
+#define Array_Avg(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Avg) \
+)(arr, length))
 
 #define QUICK_SORT_DECLARE(T) void QuickSort_##T(T data[], int start, int stop);
 
