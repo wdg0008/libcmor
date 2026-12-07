@@ -24,35 +24,11 @@
 extern "C" {
 #endif
 
-/*! \brief Swaps two variables in place using XOR bitwise operation. */
-#define SWAP_INPLACE(a,b) (((a) ^ (b)) && ((b) ^= (a) ^= (b), (a) ^= (b)))
-
-#define GM_SWAP_DECLARE(T) void swap_##T(T* a, T* b);
-
-    TYPE_ITERATOR(GM_SWAP_DECLARE) // Declare swap functions
-
-#undef GM_SWAP_DECLARE
-
-/*!
- * \brief Generic macro to swap two variables of the same type.
- * \warning Do not call this on two variables of different types!
- * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
- */
-#define swap(a, b) _Generic((a), \
-    TYPE_PTR_TABLE(swap) \
-)(a, b)
-
 /*!
  * \brief Shorthand for declaring average functions for different types.
  * 
- * \version 0.1
  * \author William (116991920+wdg0008@users.noreply.github.com)
  * \date 2025-08-31
- * \copyright Copyright (c) 2025
  */
 #define GM_AVG_DECLARE(T) double Array_Avg_##T(const T* arr, size_t length);
 
@@ -60,11 +36,31 @@ extern "C" {
 
 #undef GM_AVG_DECLARE
 
+/*!
+ * \brief Generic macro to compute the average of an array.
+ * 
+ * \author William (116991920+wdg0008@users.noreply.github.com)
+ * \date 2025-08-31
+ */
+#define Array_Avg(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Avg) \
+)(arr, length))
+
 #define GM_MAX_DECLARE(T) T Array_Max_##T(const T arr[], size_t length, size_t* max_idx);
 
     TYPE_ITERATOR(GM_MAX_DECLARE)
 
 #undef GM_MAX_DECLARE
+
+/*!
+ * \brief Generic macro to compute max of an array and, optionally, its index
+ * 
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
+ */
+#define Array_Max(arr, length, max_idx) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Max) \
+)(arr, length, max_idx))
 
 #define GM_MIN_DECLARE(T) T Array_Min_##T(const T arr[], size_t length, size_t* min_idx);
 
@@ -73,93 +69,80 @@ extern "C" {
 #undef GM_MIN_DECLARE
 
 /*!
- * \brief Generic macro to compute the average of an array.
+ * \brief Generic macro to compute min of an array and, optionally, its index
  * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-08-31
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
  */
-#define Array_Avg(arr, length) (_Generic((arr), \
-    TYPE_PTR_TABLE(Array_Avg) \
-)(arr, length))
+#define Array_Min(arr, length, min_idx) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Min) \
+)(arr, length, min_idx))
 
-#define QUICK_SORT_DECLARE(T) void QuickSort_##T(T data[], int start, int stop);
+#define GM_POP_VAR_DECLARE(T) double Array_Pop_Var_##T(const T arr[], size_t length);
 
-    TYPE_ITERATOR(QUICK_SORT_DECLARE) // Declare quicksort functions
+    TYPE_ITERATOR(GM_POP_VAR_DECLARE)
 
-#undef QUICK_SORT_DECLARE
+#undef GM_POP_VAR_DECLARE
 
 /*!
- * \brief Generic macro to perform quicksort on an array.
- * \remark This sorts the array in place using recursvie function calls.
- * \warning Be careful with array bounds! Total length is irrelevant.
+ * \brief Generic macro to compute population variance of an array
  * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
  */
-#define QuickSort(data, start, stop) _Generic((data), \
-    TYPE_PTR_TABLE(QuickSort) \
-)(data, start, stop)
+#define Array_Pop_Var(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Pop_Var) \
+)(arr, length, min_idx))
 
-#define PARTITION_DECLARE(T) int partition_##T(T data[], int leftend, int rightend);
+#define GM_POP_STD_DECLARE(T) double Array_Pop_Std_##T(const T arr[], size_t length);
 
-    TYPE_ITERATOR(PARTITION_DECLARE) // Declare partition functions
+    TYPE_ITERATOR(GM_POP_STD_DECLARE)
 
-#undef PARTITION_DECLARE
+#undef GM_POP_STD_DECLARE
 
 /*!
- * \brief Generic macro to partition an array for quicksort.
- * \remark This is called internally by QuickSort; you should not need to call it directly.
+ * \brief Generic macro to compute population standard deviation of an array
  * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
  */
-#define partition(data, leftend, rightend) _Generic((data), \
-    TYPE_PTR_TABLE(partition) \
-)(data, leftend, rightend)
+#define Array_Pop_Std(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Pop_Std) \
+)(arr, length, min_idx))
 
-#define MERGE_SORT_DECLARE(T) void MergeSort_##T(T A[], int left, int right, T temp[]);
+#define GM_SMP_VAR_DECLARE(T) double Array_Smp_Var_##T(const T arr[], size_t length);
 
-    TYPE_ITERATOR(MERGE_SORT_DECLARE) // Declare merge sort functions)
+    TYPE_ITERATOR(GM_SMP_VAR_DECLARE)
 
-#undef MERGE_SORT_DECLARE
+#undef GM_SMP_VAR_DECLARE
 
 /*!
- * \brief Generic macro to perform merge sort on an array.
- * \remark This sorts the array in place using recursvie function calls.
+ * \brief Generic macro to compute unbiased sample variance of an array
  * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
  */
-#define MergeSort(A, left, right, temp) _Generic((A), \
-    TYPE_PTR_TABLE(MergeSort) \
-)(A, left, right, temp)
 
-#define MERGE_DECLARE(T) void merge_##T(T A[], int left, int leftend, int right, int rightend, T temp[]);
+#define Array_Smp_Var(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Smp_Var) \
+)(arr, length, min_idx))
 
-    TYPE_ITERATOR(MERGE_DECLARE) // Declare merge functions
+#define GM_SMP_STD_DECLARE(T) double Array_Smp_Std_##T(const T arr[], size_t length);
 
-#undef MERGE_DECLARE
+    TYPE_ITERATOR(GM_SMP_STD_DECLARE)
+
+#undef GM_SMP_STD_DECLARE
 
 /*!
- * \brief Generic macro to merge two sorted subarrays.
- * \remark Called internally by MergeSort.
+ * \brief Generic macro to compute sample standard deviation of an array
  * 
- * \version 0.1
- * \author William (116991920+wdg0008@users.noreply.github.com)
- * \date 2025-09-04
- * \copyright Copyright (c) 2025
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-06
  */
-#define merge(A, left, leftend, right, rightend, temp) _Generic((A), \
-    TYPE_PTR_TABLE(merge) \
-)(A, left, leftend, right, rightend, temp)
+
+#define Array_Smp_Std(arr, length) (_Generic((arr), \
+    TYPE_PTR_TABLE(Array_Smp_Std) \
+)(arr, length, min_idx))
 
 #define CONVOLVE_DECLARE(T) \
 void convolve_##T(const T* RESTRICT x, size_t x_len, \

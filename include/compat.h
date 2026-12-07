@@ -225,31 +225,6 @@ extern "C" {
  */
 
 /*!
-* \def PROTOSTR(x)
-* \brief Stringitizes a value
-*/
-#define PROTOSTR(x) #x
-
-/*!
-* \def STR(x)
-* \brief Expands a macro before stringitizing it
-*/
-#define STR(x) PROTOSTR(x)
-
-/*!
- * \def PROTOCAT(a, b)
- * \brief Concatenates two tokens without expanding arguments
- */
-#define PROTOCAT(a, b) a ## b
-
-/*!
- * \def CAT(a, b)
- * \brief Expands arguments before concatenating them
- */
-#define CAT(a, b) PROTOCAT(a, b)
-
-
-/*!
  * \def STDH
  * \brief Include a standard C header file as a macro, with C++ compatibility
  * \warning Make sure to include this first for these macros to work properly!
@@ -268,6 +243,7 @@ extern "C" {
 /*!
  * \def EXC
  * \brief Marks a section of code as having C linkage for C++ compilers
+ * \remarks Conditionally compiles only for C++, disappears in C
  */
 
 #ifdef __cplusplus
