@@ -10,13 +10,14 @@ The heavily templated code provides [_Generic](https://en.cppreference.com/c/lan
 
 ## Building
 
-This project uses CMake for all of the build configuration. I personally used the [CMake Tools V SCode Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) to make the process a whole lot nicer. This will build both a static and shared library suitable to your current platform and compiler.
+This project uses CMake for all of the build configuration. I personally used the [CMake Tools VS Code Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) to make the process a whole lot nicer. This will build both a static and shared[^1] library suitable to your current platform and compiler.
 
 libcmor has been compiled successfully with the following toolchains:
 
 - macOS 15 Apple clang
-- Windows 11 25H2 VS 2022 Enterprise
-- Debian 12 GCC
+- Windows 11 26H2 VS 2026 Professional
+- Debian 12 GCC 14
+- Ubuntu 26.04 GCC 16
 
 ## Usage
 
@@ -29,6 +30,11 @@ There are several broad categories of functionality I would like to add in the f
 - [ ] Algorithms
   - [x] QuickSort
   - [x] MergeSort
+  - [ ] Timsort
+  - [ ] Heapsort
+  - [ ] Bucket Sort
+  - [ ] Radix Sort
+  - [ ] Counting Sort
 - [ ] BitConverter
   - [x] To Type
   - [x] From type
@@ -39,19 +45,22 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] Update CMakePresets.json to include well-known kits
   - [ ] Specify pedantic warning errors
   - [ ] Enable Link-Time Optimization
-  - [ ] Generate both static and dynamic libraries
+  - [x] Generate both static and dynamic libraries
+  - [x] Preserve temporary build artifacts (check macro expansions)
 - [ ] Data Structures
-  - [ ] AVL tree
-  - [ ] Binary tree
-  - [ ] Dictionary
-  - [ ] Doubly-Linked List
-  - [ ] Hash table
-  - [ ] Ring buffers
-  - [ ] Record List
-  - [ ] Singularly-Linked List
-  - [x] Memory pool
-  - [x] Queue
   - [x] Stack
+  - [x] Queue
+  - [ ] Singly-Linked List
+  - [ ] Doubly-Linked List
+  - [ ] Hash Table
+  - [ ] Binary Search Tree
+  - [ ] B-Tree
+  - [ ] Red-Black Tree
+  - [ ] AVL tree
+  - [ ] Dictionary
+  - [ ] Ring Buffer
+  - [ ] Record List
+  - [x] Memory Pool
 - [ ] Filters
   - [ ] Multiple types:
     - [ ] Butterworth
@@ -71,7 +80,7 @@ There are several broad categories of functionality I would like to add in the f
     - [ ] Mean (geometric)
     - [ ] Median
     - [ ] Mode
-    - [ ] Standard Deviation
+    - [x] Standard Deviation
   - [ ] CORDIC
   - [ ] Taylor Series approximations
   - [ ] FFT
@@ -79,3 +88,5 @@ There are several broad categories of functionality I would like to add in the f
 - [ ] Radar
   - [ ] Albersheim's equation
   - [ ] Range equation
+
+[^1]: Can be disabled by passing `cmake . -DCMOR_BUILD_SHARED=OFF`
