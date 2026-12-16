@@ -71,9 +71,9 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] Normalization
   - [ ] Coefficient calculation
 - [ ] Maths
-  - [ ] GCD
+  - [x] GCD
   - [ ] Euclidean reverse solver
-  - [ ] Quadratic solver
+  - [x] Quadratic solver
   - [x] Quaternions
   - [ ] Statistics
     - [x] Mean (arithmetic)
@@ -81,6 +81,7 @@ There are several broad categories of functionality I would like to add in the f
     - [ ] Median
     - [ ] Mode
     - [x] Standard Deviation
+  - [x] Sized division functions
   - [ ] CORDIC
   - [ ] Taylor Series approximations
   - [ ] FFT
