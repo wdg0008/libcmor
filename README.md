@@ -86,7 +86,7 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] FFT
   - [x] Convolution
 - [ ] Radar
-  - [ ] Albersheim's equation
+  - [x] Albersheim's equation
   - [ ] Range equation
 
 [^1]: Can be disabled by passing `cmake . -DCMOR_BUILD_SHARED=OFF`
