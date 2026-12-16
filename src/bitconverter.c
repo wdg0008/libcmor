@@ -1,4 +1,4 @@
-#include "../include/bitconverter.h"
+#include "bitconverter.h"
 #include <string.h> // For memcpy
 
 bool g_is_little_endian = true; // == 1 if little-endian
@@ -15,25 +15,25 @@ uint8_t BitConverter_Log2Int(uint64_t value) {
 }
 
 double BitConverter_DoubleFromUInt64(uint64_t value) {
-    double result;
+    double result = 0;
     memcpy(&result, &value, sizeof(double));
     return result;
 }
 
 float BitConverter_FloatFromUInt32(uint32_t value) {
-    float result;
+    float result = 0;
     memcpy(&result, &value, sizeof(float));
     return result;
 }
 
 uint64_t BitConverter_UInt64FromDouble(double value) {
-    uint64_t result;
+    uint64_t result = 0;
     memcpy(&result, &value, sizeof(double));
     return result;
 }
 
 uint32_t BitConverter_UInt32FromFloat(float value) {
-    uint32_t result;
+    uint32_t result = 0;
     memcpy(&result, &value, sizeof(float));
     return result;
 }
@@ -107,13 +107,13 @@ void BitConverter_GetBytes_UInt64(uint64_t value, uint8_t bytes[8]) {
 }
 
 void BitConverter_GetBytes_Float(float value, uint8_t bytes[4]) {
-    uint32_t asInt;
+    uint32_t asInt = 0;
     memcpy(&asInt, &value, sizeof(float));
     BitConverter_GetBytes_UInt32(asInt, bytes);
 }
 
 void BitConverter_GetBytes_Double(double value, uint8_t bytes[8]) {
-    uint64_t asInt;
+    uint64_t asInt = 0;
     memcpy(&asInt, &value, sizeof(double));
     BitConverter_GetBytes_UInt64(asInt, bytes);
 }
@@ -192,14 +192,14 @@ uint64_t BitConverter_ToUInt64(const uint8_t bytes[8]) {
 
 float BitConverter_ToFloat(const uint8_t bytes[4]) {
     uint32_t asInt = BitConverter_ToUInt32(bytes);
-    float value;
+    float value = 0;
     memcpy(&value, &asInt, sizeof(float));
     return value;
 }
 
 double BitConverter_ToDouble(const uint8_t bytes[8]) {
     uint64_t asInt = BitConverter_ToUInt64(bytes);
-    double value;
+    double value = 0;
     memcpy(&value, &asInt, sizeof(double));
     return value;
 }
@@ -244,19 +244,19 @@ uint64_t BitConverter_Reverse_UInt64(uint64_t value) {
 }
 
 float BitConverter_Reverse_Float(float value) {
-    uint32_t asInt;
+    uint32_t asInt = 0;
     memcpy(&asInt, &value, sizeof(float));
     asInt = BitConverter_Reverse_UInt32(asInt);
-    float result;
+    float result = 0;
     memcpy(&result, &asInt, sizeof(float));
     return result;
 }
 
 double BitConverter_Reverse__Double(double value) {
-    uint64_t asInt;
+    uint64_t asInt = 0;
     memcpy(&asInt, &value, sizeof(double));
     asInt = BitConverter_Reverse_UInt32(asInt);
-    double result;
+    double result = 0;
     memcpy(&result, &asInt, sizeof(double));
     return result;
 }
@@ -321,7 +321,8 @@ void BitConverter_Split_UInt64(uint64_t value, uint32_t* high, uint32_t* low) {
 
 void BitConverter_Split_Double(double value, float* high, float* low) {
     uint64_t dblInt = BitConverter_UInt64FromDouble(value);
-    uint32_t highInt, lowInt;
+    uint32_t highInt = 0;
+    uint32_t lowInt = 0;
     BitConverter_Split_UInt64(dblInt, &highInt, &lowInt);
     *high = BitConverter_FloatFromUInt32(highInt);
     *low = BitConverter_FloatFromUInt32(lowInt);

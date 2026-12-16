@@ -9,15 +9,6 @@
 extern "C" {
 #endif
 
-typedef int8_t Int8, int8, i8;
-typedef uint8_t UInt8, uint8, u8;
-typedef int16_t Int16, int16, i16;
-typedef uint16_t UInt16, uint16, u16;
-typedef int64_t Int64, int64, i64;
-typedef uint32_t UInt32, uint32, u32;
-typedef int32_t Int32, int32, i32;
-typedef uint64_t UInt64, uint64, u64;
-
 extern bool g_is_little_endian; //!< Set by BitConverter_Init()
 
 /*!

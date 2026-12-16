@@ -50,6 +50,16 @@ extern "C" {
 #define FAST_DIV_U32(num, divisor, shift) \
     ((uint32_t)( ((uint64_t)(num) * (((1ULL << (shift)) + (divisor) - 1ULL) / (divisor))) >> (shift) ))
 
+// lazy typedefs
+typedef int8_t   Int8,   int8,   i8;
+typedef uint8_t  UInt8,  uint8,  u8;
+typedef int16_t  Int16,  int16,  i16;
+typedef uint16_t UInt16, uint16, u16;
+typedef int64_t  Int64,  int64,  i64;
+typedef uint32_t UInt32, uint32, u32;
+typedef int32_t  Int32,  int32,  i32;
+typedef uint64_t UInt64, uint64, u64;
+
 /* ========================================================================== */
 /*                                Externs                                     */
 /* ========================================================================== */
@@ -106,6 +116,18 @@ T intpow##suf(T base, uint8_t exp); \
 #define intpow(base, exp) _Generic((base), \
     STDINT_TYPE_MAP(INTPOW_GENERIC) \
 )(base, exp)
+
+/*!
+ * \brief Computes the greatest common denominator of two integers
+ * \remarks Uses the euclidean method to simplify computation 
+ *
+ * \param a 
+ * \param b 
+ * \return int 
+ * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
+ * \date 2026-12-16
+ */
+int GCD(int a, int b);
 
 #ifdef __cplusplus
 }

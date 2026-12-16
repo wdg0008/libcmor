@@ -15,6 +15,8 @@
 /* ========================================================================== */
 
 #include "intmath.h"
+#include <stdlib.h>
+#include <assert.h>
 
 /* ========================================================================== */
 /*                           Macros & Typedefs                                */
@@ -66,5 +68,25 @@ T intpow##suf(T base, uint8_t exp) { \
 } 
 
     STDINT_TYPE_MAP(INTPOW_DEFINE) // Define intpow functions
+
+int GCD(int a, int b) {
+    a = abs(a);
+    b = abs(b);
+
+    assert((a != 0 || b != 0) && "GCD(0,0) is undefined");
+
+    if (a < b) {
+        int temp = a;
+        a = b;
+        b = temp;
+    }
+
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
 
 #undef INTPOW_DEFINE

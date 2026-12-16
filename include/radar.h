@@ -18,9 +18,9 @@ extern "C" {
 /*!
  * \brief Albersheim's equation to approximate noncoherent integration
  * 
- * \param Pfa Probability of false alarm
- * \param Pd Probability of detection
- * \param N Number of pulses to integrate noncoherently
+ * \param[in] Pfa Probability of false alarm
+ * \param[in] Pd Probability of detection
+ * \param[in] N Number of pulses to integrate noncoherently
  * \return double 
  * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
  * \date 2026-12-16
