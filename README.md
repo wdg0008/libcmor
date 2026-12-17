@@ -21,13 +21,14 @@ libcmor has been compiled successfully with the following toolchains:
 
 ## Usage
 
-Simply drop the headers you need in your project and link against the library you want, and you will be off to the races.
+Simply drop the headers you need in your project, link against the library, and you will be off to the races.
 
 ## Roadmap
 
 There are several broad categories of functionality I would like to add in the future. Here's what I've thought of so far.
 
 - [ ] Algorithms
+  - [ ] Not recursive
   - [x] QuickSort
   - [x] MergeSort
   - [ ] Timsort
@@ -35,7 +36,7 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] Bucket Sort
   - [ ] Radix Sort
   - [ ] Counting Sort
-- [ ] BitConverter
+- [x] BitConverter
   - [x] To Type
   - [x] From type
   - [x] Reverse Bytes
@@ -45,6 +46,7 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] Update CMakePresets.json to include well-known kits
   - [ ] Specify pedantic warning errors
   - [ ] Enable Link-Time Optimization
+  - [ ] Separate library builds
   - [x] Generate both static and dynamic libraries
   - [x] Preserve temporary build artifacts (check macro expansions)
 - [ ] Data Structures
@@ -83,7 +85,10 @@ There are several broad categories of functionality I would like to add in the f
     - [x] Standard Deviation
   - [x] Sized division functions
   - [ ] CORDIC
-  - [ ] Taylor Series approximations
+  - [x] Taylor Series approximations
+    - [x] Exponential and natural log
+    - [x] Trig & Inverse
+    - [x] Hyperbolic Trig & Inverse[^2]
   - [ ] FFT
   - [x] Convolution
 - [ ] Radar
@@ -91,3 +96,4 @@ There are several broad categories of functionality I would like to add in the f
   - [ ] Range equation
 
 [^1]: Can be disabled by passing `cmake . -DCMOR_BUILD_SHARED=OFF`
+[^2]: Not including `acosh` because that one is a royal pain
