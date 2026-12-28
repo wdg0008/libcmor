@@ -53,7 +53,7 @@ double mcl_exp(double x);
  * \author William D. Goins V ("Quin") (116991920+wdg0008@users.noreply.github.com)
  * \date 2026-12-16
  */
-double mcl_ln(double x);
+double mcl_log(double x);
 
 /*!
  * \brief Approximates the sine of x in radians using Maclaurin series

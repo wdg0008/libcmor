@@ -53,7 +53,7 @@ double mcl_exp(double x) {
     return sum;
 }
 
-double mcl_ln(double x) {
+double mcl_log(double x) {
     assert((x > 0 && x <= 2) && "The ln(x) series centered at 1 converges for 0 < x <= 2");
 
     const double z = x - 1;
